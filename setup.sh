@@ -73,12 +73,12 @@ mkdir -p /home/$APP_USER/.ssh && touch /home/$APP_USER/.ssh/authorized_keys
 grep -qF "$MAC_KEY" /home/$APP_USER/.ssh/authorized_keys || echo "$MAC_KEY" >> /home/$APP_USER/.ssh/authorized_keys
 chmod 700 /home/$APP_USER/.ssh && chmod 600 /home/$APP_USER/.ssh/authorized_keys
 chown -R $APP_USER:$APP_USER /home/$APP_USER/.ssh
-mkdir -p "$BASE"/{app,uploads,backups,logs,mongo/db,mongo/configdb,mongo/mongot}
-chown -R $APP_USER:$APP_USER "$BASE"/{app,uploads,backups,logs}
+mkdir -p "$BASE"/{app,uploads/media,backups/datenbank,backups/uploads,logs,import,export,scripts,config,mongo/db,mongo/configdb,mongo/mongot}
+chown -R $APP_USER:$APP_USER "$BASE"/{app,uploads,backups,logs,import,export,scripts,config}
 chown $APP_USER:$APP_USER "$BASE"
 # atlas-local läuft im Container als UID 1000
 chown -R 1000:1000 "$BASE/mongo"
-ok "Benutzer «$APP_USER», Ordner $BASE/{app,uploads,backups,logs}"
+ok "Benutzer «$APP_USER», Ordner $BASE/{app,uploads,backups,logs,import,export,scripts,config}"
 
 # ── 2 · Firewall ─────────────────────────────────────────────────────────────
 schritt "Firewall (ufw)"
