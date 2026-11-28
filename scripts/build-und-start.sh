@@ -15,4 +15,9 @@ fi
 ln -sfn /srv/advis/uploads/media media && chown -h advis:advis media
 [ "$RC" -eq 0 ] || exit "$RC"
 systemctl restart advis-web
-sleep 3; systemctl is-active advis-web
+# Warten, bis die Website antwortet, dann Kartenübersicht und Firmenliste vorwärmen
+for i in $(seq 1 60); do curl -fs -o /dev/null http://127.0.0.1:3000/api/health && break; sleep 2; done
+curl -s -o /dev/null "http://127.0.0.1:3000/api/placements/clusters?zoom=2&bbox=-80%2C-180%2C85%2C180" || true
+curl -s -o /dev/null http://127.0.0.1:3000/api/placements/facets || true
+curl -s -o /dev/null http://127.0.0.1:3000/firmen || true
+systemctl is-active advis-web
